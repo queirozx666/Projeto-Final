@@ -2,7 +2,6 @@ function obterDatabaseUrl() {
     return process.env.DATABASE_URL;
 }
 
-// Guarda o motivo da última falha para facilitar o diagnóstico (nunca inclui a senha).
 let ultimoErro = null;
 function obterUltimoErro() {
     return ultimoErro;
@@ -53,7 +52,6 @@ async function executarQueryNeon(querySQL, parametros = []) {
     }
 }
 
-// CATEGORIAS
 async function atualizarCategoria(id, descricao) {
     return executarQueryNeon(
         'UPDATE categoria SET descricao = $1 WHERE id_categoria = $2 RETURNING *',
@@ -69,9 +67,39 @@ async function excluirCategoriaBanco(id) {
     return { excluido: linhas.length > 0 };
 }
 
+async function listarProdutos() {
+    return executarQueryNeon('SELECT * FROM produtos ORDER BY id_produto');
+}
+
+async function criarProduto(titulo, preco) {
+    return executarQueryNeon(
+        'INSERT INTO produtos (titulo, preco) VALUES ($1, $2) RETURNING *',
+        [titulo, preco]
+    );
+}
+
+async function atualizarProduto(id, titulo, preco) {
+    return executarQueryNeon(
+        'UPDATE produtos SET titulo = $1, preco = $2 WHERE id_produto = $3 RETURNING *',
+        [titulo, preco, id]
+    );
+}
+
+async function excluirProdutoBanco(id) {
+    const linhas = await executarQueryNeon(
+        'DELETE FROM produtos WHERE id_produto = $1 RETURNING id_produto', [id]
+    );
+    if (linhas === null) return { erro: 'Não foi possível excluir o produto no banco de dados.' };
+    return { excluido: linhas.length > 0 };
+}
+
 module.exports = {
     executarQueryNeon,
     obterUltimoErro,
     atualizarCategoria,
-    excluirCategoriaBanco
+    excluirCategoriaBanco,
+    listarProdutos,
+    criarProduto,
+    atualizarProduto,
+    excluirProdutoBanco
 };

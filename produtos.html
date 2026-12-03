@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja do Zé — Produtos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="toldo">
+        <h1>Loja do Zé</h1>
+        <p>Cadastro e gerenciamento de produtos</p>
+    </header>
+
+    <main class="paginas">
+        <section class="bloco" aria-labelledby="titulo-produto">
+            <nav aria-label="Navegação">
+                <a href="index.html" class="botao-link">Voltar para Categorias</a>
+            </nav>
+
+            <h2 id="titulo-produto">Novo produto</h2>
+            <form id="form-produto" class="formulario">
+                <input type="hidden" id="produto-id">
+                <input type="text" id="titulo" placeholder="Ex.: Bola de futebol" aria-label="Título do produto" required>
+                <input type="number" id="preco" step="0.01" min="0" placeholder="Ex.: 19.99" aria-label="Preço do produto" required>
+                <div class="acoes">
+                    <button type="submit" id="btn-produto">Cadastrar</button>
+                    <button type="button" id="btn-cancelar-produto" class="secundario" hidden>Cancelar</button>
+                </div>
+            </form>
+            <p id="mensagem" class="mensagem" role="status"></p>
+
+            <h2>Produtos</h2>
+            <ul id="lista-produtos" class="lista"></ul>
+        </section>
+    </main>
+
+    <script src="produtos.js"></script>
+</body>
+</html>

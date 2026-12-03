@@ -177,19 +177,15 @@ button.pequeno { padding: 0.25rem 0.7rem; font-size: 0.9rem; }
     justify-content: flex-start;
 }
 
-/* Botão Excluir: estilo adicional, sem substituir o CSS original. */
 button.perigo { background: #fff1f0; border-color: #b3261e; color: #9c211a; }
 button.perigo:hover { background: #ffdcd8; }
 
-/* Ações Editar / Excluir na mesma linha */
 .acoes-registro { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
 .lista li > span { overflow-wrap: anywhere; }
 @media (max-width: 540px) { .lista li { flex-wrap: wrap; } .acoes-registro { margin-left: auto; } }
 
-/* Tela única para gerenciamento de categorias. */
 .paginas { grid-template-columns: minmax(0, 680px); justify-content: center; }
 
-/* ===== Padrão compartilhado pelas páginas de categorias e produtos ===== */
 nav { margin: 0 0 1rem; }
 nav a { color: var(--toldo-a); font-weight: 600; }
 
@@ -206,7 +202,6 @@ input[type="date"] {
 
 textarea { resize: vertical; }
 
-/* Campo com rótulo (usado no formulário de produtos) */
 .campo { flex: 1 1 100%; display: flex; flex-direction: column; gap: 0.3rem; }
 .campo label { font-weight: 600; }
 .campo input,
@@ -217,3 +212,18 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 button:disabled:hover { background: var(--destaque); }
 
 .lista small { color: var(--tinta-suave); }
+
+.botao-link {
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--destaque);
+    border: 1px solid var(--destaque-escuro);
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: background-color 0.15s;
+    text-decoration: none;
+}
+
+.botao-link:hover { background: var(--destaque-escuro); }
