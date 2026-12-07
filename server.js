@@ -81,7 +81,8 @@ async function lerArquivoSite(nomeArquivo) {
 function validarProduto(corpo) {
     const titulo = String(corpo.titulo ?? '').trim();
     const preco = Number(String(corpo.preco ?? '').replace(',', '.'));
-    const estoque = Number(corpo.estoque);
+    const estoqueRaw = corpo.estoque;
+    const estoque = typeof estoqueRaw === 'number' ? estoqueRaw : Number(String(estoqueRaw ?? '').trim());
 
     if (!titulo) {
         return { erro: 'Informe o título do produto.' };
@@ -89,7 +90,7 @@ function validarProduto(corpo) {
     if (corpo.preco === '' || corpo.preco === null || corpo.preco === undefined || Number.isNaN(preco) || !Number.isFinite(preco) || preco < 0) {
         return { erro: 'Informe um preço válido maior ou igual a zero.' };
     }
-    if (corpo.estoque === '' || corpo.estoque === null || corpo.estoque === undefined || Number.isNaN(estoque) || !Number.isInteger(estoque) || estoque < 0) {
+    if (estoqueRaw === '' || estoqueRaw === null || estoqueRaw === undefined || Number.isNaN(estoque) || !Number.isInteger(estoque) || estoque < 0) {
         return { erro: 'Informe um estoque válido maior ou igual a zero.' };
     }
 
