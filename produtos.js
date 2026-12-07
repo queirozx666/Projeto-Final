@@ -67,7 +67,7 @@ if (listaProdutos) {
                     produtoId.value = produto.id_produto;
                     campoTitulo.value = produto.titulo;
                     campoPreco.value = produto.preco;
-                    campoEstoque.value = produto.estoque;
+                    campoEstoque.value = produto.estoque ?? 0;
                     tituloSecao.textContent = `Editar produto #${produto.id_produto}`;
                     botaoSalvar.textContent = 'Salvar';
                     botaoCancelar.hidden = false;
@@ -83,10 +83,11 @@ if (listaProdutos) {
                         await carregarProdutos();
                     } catch (e) { mostrarMensagem(mensagem, e.message, true); }
                 });
+                const estoqueExibido = produto.estoque ?? 0;
                 listaProdutos.appendChild(
                     criarItem(
                         produto.titulo,
-                        `${formatarPreco(produto.preco)} • Estoque: ${produto.estoque} • ID: ${produto.id_produto}`,
+                        `${formatarPreco(produto.preco)} • Estoque: ${estoqueExibido} • ID: ${produto.id_produto}`,
                         [editar, excluir]
                     )
                 );
@@ -108,12 +109,17 @@ if (listaProdutos) {
     botaoCancelar.addEventListener('click', cancelarEdicao);
     formulario.addEventListener('submit', async evento => {
         evento.preventDefault();
+        if (!campoEstoque) {
+            mostrarMensagem(mensagem, 'Campo de estoque não encontrado na página.', true);
+            return;
+        }
         const id = produtoId.value;
         const tituloLimpo = campoTitulo.value.trim();
-        const precoNumero = Number(campoPreco.value);
-        const estoqueNumero = Number(campoEstoque.value);
+        const precoNumero = Number(String(campoPreco.value).replace(',', '.'));
+        const estoqueTexto = String(campoEstoque.value).trim();
+        const estoqueNumero = Number(estoqueTexto);
 
-        if (!tituloLimpo || Number.isNaN(precoNumero) || precoNumero < 0 || Number.isNaN(estoqueNumero) || !Number.isInteger(estoqueNumero) || estoqueNumero < 0) {
+        if (!tituloLimpo || estoqueTexto === '' || Number.isNaN(precoNumero) || precoNumero < 0 || Number.isNaN(estoqueNumero) || !Number.isInteger(estoqueNumero) || estoqueNumero < 0) {
             mostrarMensagem(mensagem, 'Informe um título, preço e estoque válido.', true);
             return;
         }
