@@ -48,6 +48,7 @@ if (listaProdutos) {
     const formulario = document.getElementById('form-produto');
     const campoTitulo = document.getElementById('titulo');
     const campoPreco = document.getElementById('preco');
+    const campoEstoque = document.getElementById('estoque');
     const mensagem = document.getElementById('mensagem');
     const produtoId = document.getElementById('produto-id');
     const tituloSecao = document.getElementById('titulo-produto');
@@ -66,6 +67,7 @@ if (listaProdutos) {
                     produtoId.value = produto.id_produto;
                     campoTitulo.value = produto.titulo;
                     campoPreco.value = produto.preco;
+                    campoEstoque.value = produto.estoque;
                     tituloSecao.textContent = `Editar produto #${produto.id_produto}`;
                     botaoSalvar.textContent = 'Salvar';
                     botaoCancelar.hidden = false;
@@ -84,7 +86,7 @@ if (listaProdutos) {
                 listaProdutos.appendChild(
                     criarItem(
                         produto.titulo,
-                        `${formatarPreco(produto.preco)} • ID: ${produto.id_produto}`,
+                        `${formatarPreco(produto.preco)} • Estoque: ${produto.estoque} • ID: ${produto.id_produto}`,
                         [editar, excluir]
                     )
                 );
@@ -109,9 +111,10 @@ if (listaProdutos) {
         const id = produtoId.value;
         const tituloLimpo = campoTitulo.value.trim();
         const precoNumero = Number(campoPreco.value);
+        const estoqueNumero = Number(campoEstoque.value);
 
-        if (!tituloLimpo || Number.isNaN(precoNumero) || precoNumero < 0) {
-            mostrarMensagem(mensagem, 'Informe um título e um preço válido.', true);
+        if (!tituloLimpo || Number.isNaN(precoNumero) || precoNumero < 0 || Number.isNaN(estoqueNumero) || !Number.isInteger(estoqueNumero) || estoqueNumero < 0) {
+            mostrarMensagem(mensagem, 'Informe um título, preço e estoque válido.', true);
             return;
         }
 
@@ -121,7 +124,8 @@ if (listaProdutos) {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     titulo: tituloLimpo,
-                    preco: precoNumero
+                    preco: precoNumero,
+                    estoque: estoqueNumero
                 })
             });
             const dados = await resposta.json();
