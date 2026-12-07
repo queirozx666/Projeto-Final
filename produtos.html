@@ -15,7 +15,7 @@
     <main class="paginas">
         <section class="bloco" aria-labelledby="titulo-produto">
             <nav aria-label="Navegação">
-                <a href="index.html" class="botao-link">Voltar para Categorias</a>
+                <a href="index.html">Voltar para Categorias</a>
             </nav>
 
             <h2 id="titulo-produto">Novo produto</h2>
@@ -23,6 +23,7 @@
                 <input type="hidden" id="produto-id">
                 <input type="text" id="titulo" placeholder="Ex.: Bola de futebol" aria-label="Título do produto" required>
                 <input type="number" id="preco" step="0.01" min="0" placeholder="Ex.: 19.99" aria-label="Preço do produto" required>
+                <input type="number" id="estoque" step="1" min="0" placeholder="Ex.: 10" aria-label="Quantidade em estoque" required>
                 <div class="acoes">
                     <button type="submit" id="btn-produto">Cadastrar</button>
                     <button type="button" id="btn-cancelar-produto" class="secundario" hidden>Cancelar</button>
