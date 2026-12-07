@@ -61,16 +61,37 @@ async function lerCorpo(req) {
     }
 }
 
+async function lerArquivoSite(nomeArquivo) {
+    const caminhos = [
+        path.join(__dirname, nomeArquivo),
+        path.join(process.cwd(), nomeArquivo)
+    ];
+
+    for (const caminho of caminhos) {
+        try {
+            return await fs.promises.readFile(caminho);
+        } catch (erro) {
+            if (erro.code !== 'ENOENT') throw erro;
+        }
+    }
+
+    return null;
+}
+
 function validarProduto(corpo) {
     const titulo = String(corpo.titulo ?? '').trim();
     const preco = Number(corpo.preco);
+    const estoque = Number(corpo.estoque);
     if (!titulo) {
         return { erro: 'Informe o título do produto.' };
     }
     if (corpo.preco === '' || corpo.preco === null || corpo.preco === undefined || Number.isNaN(preco) || !Number.isFinite(preco) || preco < 0) {
         return { erro: 'Informe um preço válido maior ou igual a zero.' };
     }
-    return { titulo, preco: Number(preco.toFixed(2)) };
+    if (corpo.estoque === '' || corpo.estoque === null || corpo.estoque === undefined || !Number.isInteger(estoque) || estoque < 0) {
+        return { erro: 'Informe um estoque válido maior ou igual a zero.' };
+    }
+    return { titulo, preco: Number(preco.toFixed(2)), estoque };
 }
 
 const servidor = http.createServer(async (req, res) => {
@@ -124,14 +145,14 @@ const servidor = http.createServer(async (req, res) => {
             const corpo = await lerCorpo(req);
             const validado = validarProduto(corpo);
             if (validado.erro) return json(res, 400, { erro: validado.erro });
-            const linhas = await criarProduto(validado.titulo, validado.preco);
+            const linhas = await criarProduto(validado.titulo, validado.preco, validado.estoque);
             return linhas === null ? json(res, 500, { erro: `Falha ao cadastrar produto. Motivo: ${obterUltimoErro()}` }) : json(res, 201, linhas[0]);
         }
         if (rotaProduto && req.method === 'PUT') {
             const corpo = await lerCorpo(req);
             const validado = validarProduto(corpo);
             if (validado.erro) return json(res, 400, { erro: validado.erro });
-            const linhas = await atualizarProduto(Number(rotaProduto[1]), validado.titulo, validado.preco);
+            const linhas = await atualizarProduto(Number(rotaProduto[1]), validado.titulo, validado.preco, validado.estoque);
             if (linhas === null) return json(res, 500, { erro: 'Falha ao atualizar produto.' });
             return linhas.length ? json(res, 200, linhas[0]) : json(res, 404, { erro: 'Produto não encontrado.' });
         }
@@ -143,7 +164,10 @@ const servidor = http.createServer(async (req, res) => {
 
         if (req.method === 'GET' && Object.hasOwn(arquivos, url.pathname)) {
             const [nomeArquivo, tipo] = arquivos[url.pathname];
-            const conteudo = await fs.promises.readFile(path.join(__dirname, nomeArquivo));
+            const conteudo = await lerArquivoSite(nomeArquivo);
+            if (!conteudo) {
+                return json(res, 404, { erro: 'Arquivo não encontrado.', arquivo: nomeArquivo });
+            }
             res.writeHead(200, { 'Content-Type': tipo, 'Cache-Control': 'no-cache' });
             return res.end(conteudo);
         }
