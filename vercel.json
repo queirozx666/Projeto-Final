@@ -7,7 +7,9 @@
             "config": {
                 "includeFiles": [
                     "index.html",
+                    "produtos.html",
                     "app.js",
+                    "produtos.js",
                     "style.css",
                     "scriptdb.js"
                 ]
