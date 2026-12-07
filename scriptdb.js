@@ -68,20 +68,20 @@ async function excluirCategoriaBanco(id) {
 }
 
 async function listarProdutos() {
-    return executarQueryNeon('SELECT * FROM produtos ORDER BY id_produto');
+    return executarQueryNeon('SELECT id_produto, titulo, preco, estoque FROM produtos ORDER BY id_produto');
 }
 
-async function criarProduto(titulo, preco) {
+async function criarProduto(titulo, preco, estoque) {
     return executarQueryNeon(
-        'INSERT INTO produtos (titulo, preco) VALUES ($1, $2) RETURNING *',
-        [titulo, preco]
+        'INSERT INTO produtos (titulo, preco, estoque) VALUES ($1, $2, $3) RETURNING id_produto, titulo, preco, estoque',
+        [titulo, preco, estoque]
     );
 }
 
-async function atualizarProduto(id, titulo, preco) {
+async function atualizarProduto(id, titulo, preco, estoque) {
     return executarQueryNeon(
-        'UPDATE produtos SET titulo = $1, preco = $2 WHERE id_produto = $3 RETURNING *',
-        [titulo, preco, id]
+        'UPDATE produtos SET titulo = $1, preco = $2, estoque = $3 WHERE id_produto = $4 RETURNING id_produto, titulo, preco, estoque',
+        [titulo, preco, estoque, id]
     );
 }
 
